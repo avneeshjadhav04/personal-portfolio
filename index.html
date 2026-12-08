@@ -198,7 +198,6 @@ a.logo{display:inline-block}
 .hero-photo{position:relative;width:min(100%,280px);margin:0 auto}
 .hero-photo .frame{width:100%;background:#fff;border:3px solid #000;box-shadow:var(--sh-lg);padding:.6rem;transform:rotate(2deg);animation:fadeUp .5s .5s both}
 .hero-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top center;border:2px solid #000;filter:contrast(1.05) saturate(1.05)}
-.hero-photo .cap{margin-top:.7rem;background:#000;color:#fff;font-family:var(--font-mono);font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:.45rem;border:2px solid #000}
 @media(min-width:1024px){#hero{padding:7.5rem 1.25rem 3rem}.hero-grid{grid-template-columns:1fr 320px;gap:4rem;align-items:center}.hero-photo{order:2;width:100%;margin:0}.hero-text{text-align:left}#hero .rule{margin:1.75rem 0}#hero .sub{margin:0 0 2rem}#hero .ctas{justify-content:flex-start;margin-bottom:0}}
 #scroll-hint{position:absolute;bottom:1.25rem;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.6rem;background:#000;color:#fff;font-family:var(--font-mono);font-size:.65rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;padding:.4rem .8rem;border:2px solid #000;z-index:1;cursor:pointer;appearance:none}
 #scroll-hint:hover{transform:translateX(-50%) translateY(2px);background:#222}
@@ -441,7 +440,6 @@ section[id]{scroll-margin-top:90px}
   :root:not([data-theme="light"]) .timeline .dot{background:var(--yellow);border-color:var(--ink)}
   :root:not([data-theme="light"]) #hero .rule{background:var(--ink)}
   :root:not([data-theme="light"]) .about-card::before{border-right-color:var(--ink)}
-  :root:not([data-theme="light"]) .hero-photo .cap{background:var(--ink);color:var(--paper);border-color:var(--ink)}
   :root:not([data-theme="light"]) .skip-link{background:var(--ink);color:var(--paper)}
   :root:not([data-theme="light"]) .faq summary::before{color:#000}
   :root:not([data-theme="light"]) .faq > p{color:var(--ink)}
@@ -493,7 +491,6 @@ section[id]{scroll-margin-top:90px}
 :root[data-theme="dark"] .timeline .dot{background:var(--yellow);border-color:var(--ink)}
 :root[data-theme="dark"] #hero .rule{background:var(--ink)}
 :root[data-theme="dark"] .about-card::before{border-right-color:var(--ink)}
-:root[data-theme="dark"] .hero-photo .cap{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 :root[data-theme="dark"] .skip-link{background:var(--ink);color:var(--paper)}
 :root[data-theme="dark"] .faq summary::before{color:#000}
 :root[data-theme="dark"] .faq > p{color:var(--ink)}
@@ -579,7 +576,6 @@ section[id]{scroll-margin-top:90px}
     <div class="hero-grid">
       <div class="hero-photo">
         <div class="frame"><picture><source srcset="/avatar-320.webp 256w, /avatar.webp 512w" sizes="(min-width:1024px) 296px, 256px" type="image/webp"><img src="/avatar.jpg" alt="Portrait of Avneesh Jadhav, AI/ML Engineer" width="512" height="640" fetchpriority="high" loading="eager" decoding="async"></picture></div>
-        <div class="cap">Avneesh Jadhav</div>
       </div>
       <div class="hero-text">
         <h1><span class="h-line"><span>Avneesh</span></span> <span class="h-line"><span class="h-grad"><span class="hl">Jadhav.</span></span></span></h1>
