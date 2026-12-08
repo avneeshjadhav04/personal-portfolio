@@ -310,7 +310,6 @@ h3.sub{font-family:var(--font-display);font-size:1.4rem;text-align:center;margin
 .filter-search:focus{outline:3px solid var(--focus-ring);outline-offset:2px}
 .filter-sort{min-width:0;width:11rem;max-width:100%;padding:.5rem .8rem;font-family:var(--font-mono);font-size:.75rem;font-weight:700;background:var(--card);color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer}
 .filter-sort:focus{outline:3px solid var(--focus-ring);outline-offset:2px}
-.filter-copy{white-space:nowrap}
 .filter-copy-status{font-family:var(--font-mono);font-size:.72rem;font-weight:700;align-self:center;color:var(--ink)}
 @media(min-width:768px){
   .filters{position:sticky;top:74px;z-index:20;background:var(--paper);padding:.6rem 0 .8rem;border-bottom:2px solid var(--ink)}
@@ -646,8 +645,6 @@ section[id]{scroll-margin-top:90px}
         <option value="newest">Newest first</option>
         <option value="oldest">Oldest first</option>
       </select>
-      <button type="button" class="filter-btn filter-copy" id="filter-copy" aria-label="Copy link to this filtered view">Copy link</button>
-      <span class="filter-copy-status" id="filter-copy-status" role="status" aria-live="polite"></span>
     </search>
     <p class="filter-status" id="filter-status" role="status" aria-live="polite"></p>
     <div class="filter-empty" id="projects-empty" hidden>
@@ -1353,11 +1350,6 @@ if(filterReset)filterReset.addEventListener('click',function(){
   if(projectSort)projectSort.value='featured';
   applySort('featured');applyFilter();
   if(projectSearch)projectSearch.focus();
-});
-var filterCopy=document.getElementById('filter-copy');
-if(filterCopy)filterCopy.addEventListener('click',function(){
-  syncFilterState();
-  copyText(location.href,document.getElementById('filter-copy-status'));
 });
 /* deep links to cards */
 function projectSlug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)}
