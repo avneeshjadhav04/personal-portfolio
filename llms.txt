@@ -10,7 +10,7 @@
 - GitHub: https://github.com/avneeshjadhav04
 
 ## Role
-- AI Engineer and Full-Stack Developer at Kudzu Infotech (2025 - Present)
+- AI Engineer and Full-Stack Developer at Kudzu Infotech (2026 - Present)
 - Stack: Python, TypeScript, JavaScript, Next.js, React, PyTorch, Docker, n8n
 
 ## Featured Projects
@@ -28,7 +28,7 @@
 10. Credit Card Fraud Detection — binary classification with feature engineering and ensembles.
 
 ## Experience
-- AI Engineer and Full-Stack Developer at Kudzu Infotech (2025 - Present): production AI systems, Next.js/React/TypeScript frontends, Python/Docker/cloud APIs and automation pipelines.
+- AI Engineer and Full-Stack Developer at Kudzu Infotech (2026 - Present): production AI systems, Next.js/React/TypeScript frontends, Python/Docker/cloud APIs and automation pipelines.
 - Technical Team Member, Association of Computer Engineering Students (2023 - 2024).
 
 ## Skills

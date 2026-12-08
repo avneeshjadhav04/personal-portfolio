@@ -10,7 +10,7 @@ is published here. Full structured summary: /llms.txt
 
 Key facts:
 - Name: Avneesh Jadhav
-- Role: AI Engineer and Full-Stack Developer at Kudzu Infotech (2025 - Present)
+- Role: AI Engineer and Full-Stack Developer at Kudzu Infotech (2026 - Present)
 - Location: Pune, Maharashtra, India
 - Email: avneeshjadhav1@gmail.com
 - LinkedIn: https://www.linkedin.com/in/avneeshjadhav/
