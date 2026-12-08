@@ -186,6 +186,8 @@ def main():
             err(f"in-page anchor #{m.group(1)} has no target")
     for a, pos in p.imgs:
         src = a.get("src", "")
+        if not src:
+            continue  # template image (e.g. lightbox), populated on open
         if not a.get("alt"):
             err(f"{pos} <img src={src!r}> missing alt")
         lp = local_path(src)
@@ -243,6 +245,31 @@ def main():
         err(f"sitemap.xml does not parse: {e}")
     if "GPTBot" not in open(os.path.join(ROOT, "robots.txt"), encoding="utf-8").read():
         err("robots.txt should allow AI bots (GPTBot)")
+    for host in ("fonts.googleapis.com", "fonts.gstatic.com"):
+        if host in html:
+            err(f"fonts are self-hosted: unexpected reference to {host}")
+    for f in ["fonts/archivo-black-400.woff2", "fonts/space-grotesk-400.woff2",
+              "fonts/space-grotesk-500.woff2", "fonts/space-grotesk-600.woff2",
+              "fonts/space-grotesk-700.woff2", "fonts/space-mono-400.woff2",
+              "fonts/space-mono-700.woff2", "fonts/OFL.txt"]:
+        if not os.path.exists(os.path.join(ROOT, f)):
+            err(f"missing required /{f}")
+    m = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)"', html)
+    if not m:
+        err("missing Content-Security-Policy meta")
+    else:
+        csp = m.group(1)
+        if "https://www.youtube-nocookie.com" not in csp:
+            err("CSP must allow the youtube-nocookie player frames")
+        if "font-src 'self'" not in csp:
+            err("CSP font-src should be 'self' (fonts are local)")
+        ext = set()
+        for pat in (r'<iframe[^>]+src="(https://[^"]+)"', r'<link[^>]+href="(https://[^"]+)"'):
+            for u in re.findall(pat, html):
+                ext.add(urllib.parse.urlparse(u).netloc)
+        for host in sorted(ext):
+            if host not in csp:
+                err(f"CSP does not allow external origin {host}")
     if ERRORS:
         print(f"FAIL {len(ERRORS)} problem(s):")
         for e in ERRORS:

@@ -8,8 +8,14 @@
   "background_color": "#FFF9EF",
   "theme_color": "#FFF9EF",
   "dir": "ltr",
+  "categories": ["portfolio", "productivity"],
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "shortcuts": [
+    { "name": "Projects", "url": "/#projects" },
+    { "name": "Skills", "url": "/#skills" },
+    { "name": "Contact", "url": "/#contact" }
   ]
 }
