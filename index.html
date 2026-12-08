@@ -161,6 +161,8 @@ a.logo{display:inline-block}
 #mobile-menu.open{display:flex}
 #mobile-menu button,#mobile-menu a{background:#fff;border:var(--line);box-shadow:var(--sh-sm);cursor:pointer;font-family:var(--font-display);font-size:1.1rem;text-transform:uppercase;text-align:left;padding:.7rem 1rem}
 #mobile-menu button:hover,#mobile-menu a:hover{background:var(--yellow)}
+#mobile-menu a.btn-primary{background:var(--ink);color:#fff}
+#mobile-menu a.btn-primary:hover{background:#000;color:var(--yellow)}
 #to-top{position:fixed;right:1rem;bottom:1rem;z-index:40;width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:var(--yellow);border:3px solid var(--ink);box-shadow:var(--sh-sm);font-family:var(--font-mono);font-size:1.15rem;font-weight:700;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s;color:#000}
 #to-top.show{opacity:1;visibility:visible;transform:none}
 #to-top:hover{background:var(--pink);transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
@@ -427,6 +429,8 @@ section[id]{scroll-margin-top:90px}
   :root:not([data-theme="light"]) .kicker,:root:not([data-theme="light"]) .hl,:root:not([data-theme="light"]) .fhead,:root:not([data-theme="light"]) .chead,:root:not([data-theme="light"]) .xp-period,:root:not([data-theme="light"]) .status,:root:not([data-theme="light"]) .btn-outline,:root:not([data-theme="light"]) #menu-btn,:root:not([data-theme="light"]) .contact-cta h3 em,:root:not([data-theme="light"]) #preloader .box,:root:not([data-theme="light"]) .nav-links a:hover,:root:not([data-theme="light"]) .social-links a:hover{color:#000}
   :root:not([data-theme="light"]) .btn-primary{background:var(--ink);color:#0e0e0e}
   :root:not([data-theme="light"]) .btn-primary:hover{background:#000;color:var(--yellow)}
+  :root:not([data-theme="light"]) #mobile-menu a.btn-primary{background:var(--ink);color:var(--paper)}
+  :root:not([data-theme="light"]) #mobile-menu a.btn-primary:hover{background:#000;color:var(--yellow)}
   :root:not([data-theme="light"]) .contact-cta{background:#000;color:var(--ink)}
   :root:not([data-theme="light"]) .skill span{color:var(--ink)}
   :root:not([data-theme="light"]) .about-card p,:root:not([data-theme="light"]) .fcard p,:root:not([data-theme="light"]) .pcard p,:root:not([data-theme="light"]) .ach p,:root:not([data-theme="light"]) .timeline p,:root:not([data-theme="light"]) .timeline li,:root:not([data-theme="light"]) #hero .sub{color:var(--ink)}
@@ -477,6 +481,8 @@ section[id]{scroll-margin-top:90px}
 :root[data-theme="dark"] .kicker,:root[data-theme="dark"] .hl,:root[data-theme="dark"] .fhead,:root[data-theme="dark"] .chead,:root[data-theme="dark"] .xp-period,:root[data-theme="dark"] .status,:root[data-theme="dark"] .btn-outline,:root[data-theme="dark"] #menu-btn,:root[data-theme="dark"] .contact-cta h3 em,:root[data-theme="dark"] #preloader .box,:root[data-theme="dark"] .nav-links a:hover,:root[data-theme="dark"] .social-links a:hover{color:#000}
 :root[data-theme="dark"] .btn-primary{background:var(--ink);color:#0e0e0e}
 :root[data-theme="dark"] .btn-primary:hover{background:#000;color:var(--yellow)}
+:root[data-theme="dark"] #mobile-menu a.btn-primary{background:var(--ink);color:var(--paper)}
+:root[data-theme="dark"] #mobile-menu a.btn-primary:hover{background:#000;color:var(--yellow)}
 :root[data-theme="dark"] .contact-cta{background:#000;color:var(--ink)}
 :root[data-theme="dark"] .skill span{color:var(--ink)}
 :root[data-theme="dark"] .about-card p,:root[data-theme="dark"] .fcard p,:root[data-theme="dark"] .pcard p,:root[data-theme="dark"] .ach p,:root[data-theme="dark"] .timeline p,:root[data-theme="dark"] .timeline li,:root[data-theme="dark"] #hero .sub{color:var(--ink)}
