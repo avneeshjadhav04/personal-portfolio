@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>404 — Page Not Found | Avneesh Jadhav</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="theme-color" content="#FFF9EF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)" />
+  <meta name="robots" content="noindex" />
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     *{margin:0;padding:0;box-sizing:border-box}
@@ -16,6 +20,17 @@
     a{display:inline-block;padding:.9rem 1.8rem;border:3px solid #000;background:#000;color:#fff;font-family:'Space Mono',monospace;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;box-shadow:5px 5px 0 #FFDC58;transition:transform .12s,box-shadow .12s}
     a:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #FFDC58}
     a:active{transform:translate(3px,3px);box-shadow:0 0 0 #000}
+    :focus-visible{outline:3px solid #1e3a8a;outline-offset:3px}
+    @media (prefers-color-scheme: dark){
+      :root{color-scheme:dark}
+      body{background:#0e0e0e;background-image:radial-gradient(rgba(255,255,255,.28) 1px,transparent 1.2px);color:#f2efe6}
+      .box{background:#1a1a1a;border-color:#f2efe6;box-shadow:8px 8px 0 rgba(242,239,230,.9)}
+      .kicker{border-color:#000}
+      h1 span{border-color:#000}
+      p{color:#f2efe6}
+      a{background:#f2efe6;color:#0e0e0e;border-color:#f2efe6}
+      a:focus-visible{outline-color:#88AAEE}
+    }
   </style>
 </head>
 <body>

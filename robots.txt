@@ -1,2 +1,18 @@
 User-agent: *
 Allow: /
+
+# Site owner policy (2026-12-07): AI crawlers, fetchers, and training bots are
+# welcome on this portfolio. Machine-readable summaries at /llms.txt and /ai.txt.
+
+# Explicitly allowed AI agents (the wildcard above already allows all).
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
