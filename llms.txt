@@ -19,8 +19,28 @@
 3. Agentic AI Assistant — main + sub-agents with quality gate, DeepEval evaluated. https://agentic-rag-live.onrender.com/
 4. Kovero AI — healthcare claims assistance with OCR + LLMs. https://koveroai-alpha.onrender.com/
 
+## More Projects
+5. Autonomous Lead Generation System — automated prospecting, personalized outreach, AI-agent follow-ups.
+6. Voice AI Call Handler — inbound call handling with voice AI, intent understanding, intelligent routing.
+7. AI Lead Qualification Agent — prospect engagement, lead scoring, autonomous meeting booking.
+8. LinkedIn Content Automation — AI copywriting, scheduling, trend analysis for LinkedIn posts.
+9. Housing Price Predictor — linear regression on structured features, clean data pipelines.
+10. Credit Card Fraud Detection — binary classification with feature engineering and ensembles.
+
+## Experience
+- AI Engineer and Full-Stack Developer at Kudzu Infotech (2025 - Present): production AI systems, Next.js/React/TypeScript frontends, Python/Docker/cloud APIs and automation pipelines.
+- Technical Team Member, Association of Computer Engineering Students (2023 - 2024).
+
 ## Skills
 Python, JavaScript, TypeScript, C++, Machine Learning, Deep Learning, Generative AI, NLP, LLMs, Automation, n8n, Linux, Git, Docker, DevOps, CI/CD, Cloud Computing, Data Structures, Algorithms
 
 ## Certifications
 Stanford Machine Learning Specialization; Nvidia Fundamentals of Deep Learning; Oracle OCI Generative AI Professional; Oracle AI Search Professional; Anthropic MCP + Advanced MCP; LinkedIn Project Management + Linux Kernel
+
+## FAQ
+The page has a visible FAQ section (#faq): who Avneesh is, what he builds, where he works, his stack, how to contact him.
+
+## Reuse permission (owner-set 2026-12-07)
+AI crawling, retrieval, citation, and training/fine-tuning on this public content are all permitted. Attribute to Avneesh Jadhav and link back where possible.
+
+Updated: 2026-12-07

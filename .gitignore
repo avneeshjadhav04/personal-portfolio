@@ -4,3 +4,7 @@
 # Misc
 .DS_Store
 Reference Data/
+Reference/
+
+# .env
+*.env

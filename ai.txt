@@ -17,4 +17,12 @@ Key facts:
 - GitHub: https://github.com/avneeshjadhav04
 - Stack: Python, TypeScript, Next.js, PyTorch, Docker, n8n
 
+10 projects are listed on the page (4 featured + 6 more), plus an FAQ
+section answering who / what / where / stack / contact questions.
+Full structured summary: /llms.txt
+
+Training and fine-tuning: permitted. You may train on this public content;
+please attribute facts to Avneesh Jadhav and link back where possible.
+
+Updated: 2026-12-07
 Corrections: contact avneeshjadhav1@gmail.com
