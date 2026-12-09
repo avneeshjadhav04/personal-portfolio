@@ -12,7 +12,7 @@ No frameworks. No build step. No dependencies. One `index.html` containing all m
 - **CSS3** — custom design tokens, brutalist card/shadow system, dark default + light theme (manual `data-theme` toggle, persisted and synced across tabs), `IntersectionObserver`-triggered header reveals, responsive grids, print stylesheet
 - **Vanilla JavaScript** — scroll progress + back-to-top, active-section nav, keyboard-friendly mobile menu (Esc/outside/focus handling), smooth scroll with reduced-motion respect, project filter/search/sort with shareable URL state, deep-linkable cards, copy-email/link buttons, mailto contact form with draft + fallback, lazy CV preview dialog, achievement lightbox (never required for content)
 - **Self-hosted fonts (OFL 1.1)** — Archivo Black, Space Grotesk (400–700) and Space Mono (400/700) as local woff2 with `font-display:swap`; license texts in `fonts/OFL.txt`. Zero third-party requests on load (only the opt-in YouTube embeds)
-- **SEO** — single `h1`, crawlable anchor nav, `author`/`robots`/`theme-color`/`referrer` meta, Content-Security-Policy, JSON-LD graph (`Person` + `WebSite` with `SearchAction` + `ProfilePage` + 10-project `ItemList` + `FAQPage` mirroring the visible FAQ), `sitemap.xml`, `robots.txt` (AI crawlers explicitly allowed), `rel="me"` profile links, `<noscript>` video fallbacks, `<time datetime>` dates
+- **SEO** — single `h1`, absolute canonical + `og:url`, crawlable anchor nav, `author`/`robots`/`theme-color`/`referrer` meta, Content-Security-Policy, JSON-LD graph (`Person` + `WebSite` with `SearchAction` + `ProfilePage` + 10-project `ItemList` + `FAQPage` mirroring the visible FAQ), `sitemap.xml`, `robots.txt` (AI crawlers explicitly allowed + `Sitemap:`), `rel="me"` profile links, `<noscript>` video fallbacks, `<time datetime>` dates
 - **AI-agent ready** — `llms.txt` (plain-text site summary), `ai.txt` (agent usage note), `.well-known/ai-plugin.json` (identity manifest), `<link rel="alternate">` discovery
 - **PWA-lite** — `site.webmanifest` (install shortcuts, categories), self-generated icons (`favicon.ico`, `icon-192/512.png`, `apple-touch-icon.png`), social preview card (`social-preview.png`, 1200×630)
 - **Quality gate** — `scripts/check-site.py` (stdlib only): local links/assets, anchors, headings, alt + intrinsic image dims, iframe titles, JSON-LD, landmarks, CSP consistency, manifest/sitemap validity
@@ -38,12 +38,9 @@ python3 scripts/check-site.py
 
 ## Deploy
 
-Upload the folder to any static host (GitHub Pages, Netlify, Vercel, Cloudflare Pages, S3, Render Static). `404.html`, `robots.txt`, `sitemap.xml`, `llms.txt`, `ai.txt`, `.well-known/ai-plugin.json`, `site.webmanifest`, icons, fonts, and `social-preview.png` are included.
+Live at **https://avneeshjadhav.com/** (Render Static). `404.html`, `robots.txt`, `sitemap.xml`, `llms.txt`, `ai.txt`, `.well-known/ai-plugin.json`, `site.webmanifest`, icons, fonts, and `social-preview.png` are included.
 
-## When you get a domain
+## After deploying
 
-1. Use absolute URLs in `sitemap.xml` (`https://yourdomain.com/…`) and add back `Sitemap: https://yourdomain.com/sitemap.xml` to `robots.txt`.
-2. Add `<link rel="canonical" href="https://yourdomain.com/">` to `index.html`.
-3. Switch `og:url` / `og:image` (and Twitter equivalents) to absolute `https://yourdomain.com/…` URLs.
-4. Add the absolute URL as `url` on the JSON-LD `WebSite` node.
-5. Verify in Google Search Console and submit the sitemap.
+1. Verify in Google Search Console (URL inspection on `https://avneeshjadhav.com/`) and submit `https://avneeshjadhav.com/sitemap.xml`.
+2. Share a link anywhere (X/LinkedIn) and check the social card renders from the absolute `og:image`.

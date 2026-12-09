@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://avneeshjadhav.com/sitemap.xml
+
 # Site owner policy (2026-12-07): AI crawlers, fetchers, and training bots are
 # welcome on this portfolio. Machine-readable summaries at /llms.txt and /ai.txt.
 

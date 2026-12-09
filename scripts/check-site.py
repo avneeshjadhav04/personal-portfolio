@@ -6,7 +6,7 @@ heading order + single h1, lang/charset/viewport/title/meta-description,
 img alt + width/height matching real intrinsic size (PNG/JPEG/WebP),
 iframe titles, JSON-LD parses, theme toggle + filter toolbar + contact
 form + FAQ present, no YouTube facade (forbidden in this repo),
-SEO stays domain-agnostic (no absolute canonical/og:url), manifest
+SEO uses the live domain (absolute canonical/og:url + JSON-LD site URL), manifest
 icons exist, sitemap XML parses.
 """
 import json
@@ -218,8 +218,14 @@ def main():
             err(f"missing expected {needle}")
     if "video-facade" in html or "data-video" in html:
         err("YouTube facade is forbidden in this repo (no video-facade / data-video)")
-    if 'rel="canonical"' in html or 'property="og:url"' in html:
-        err("SEO must stay domain-agnostic: no absolute canonical/og:url yet")
+    if '<link rel="canonical" href="https://avneeshjadhav.com/"' not in html:
+        err("missing canonical https://avneeshjadhav.com/")
+    if '<meta property="og:url" content="https://avneeshjadhav.com/"' not in html:
+        err("missing absolute og:url https://avneeshjadhav.com/")
+    if '<meta property="og:image" content="https://avneeshjadhav.com/social-preview.png"' not in html:
+        err("og:image should be absolute https://avneeshjadhav.com/social-preview.png")
+    if '"url":"https://avneeshjadhav.com/"' not in html:
+        err("JSON-LD should carry the absolute site URL")
     for f in ["social-preview.png", "avatar.webp", "avatar-320.webp", "avatar.jpg",
               "photo-conference.webp", "icon-192.png", "icon-512.png",
               "apple-touch-icon.png", "favicon.ico", "site.webmanifest",
@@ -243,8 +249,13 @@ def main():
         ET.parse(os.path.join(ROOT, "sitemap.xml"))
     except Exception as e:
         err(f"sitemap.xml does not parse: {e}")
-    if "GPTBot" not in open(os.path.join(ROOT, "robots.txt"), encoding="utf-8").read():
+    if "<loc>https://avneeshjadhav.com/</loc>" not in open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read():
+        err("sitemap.xml <loc> should be https://avneeshjadhav.com/")
+    robots = open(os.path.join(ROOT, "robots.txt"), encoding="utf-8").read()
+    if "GPTBot" not in robots:
         err("robots.txt should allow AI bots (GPTBot)")
+    if "Sitemap: https://avneeshjadhav.com/sitemap.xml" not in robots:
+        err("robots.txt should declare Sitemap: https://avneeshjadhav.com/sitemap.xml")
     for host in ("fonts.googleapis.com", "fonts.gstatic.com"):
         if host in html:
             err(f"fonts are self-hosted: unexpected reference to {host}")
@@ -270,9 +281,14 @@ def main():
         if "font-src 'self'" not in csp:
             err("CSP font-src should be 'self' (fonts are local)")
         ext = set()
-        for pat in (r'<iframe[^>]+src="(https://[^"]+)"', r'<link[^>]+href="(https://[^"]+)"'):
-            for u in re.findall(pat, html):
-                ext.add(urllib.parse.urlparse(u).netloc)
+        for u in re.findall(r'<iframe[^>]+src="(https://[^"]+)"', html):
+            ext.add(urllib.parse.urlparse(u).netloc)
+        for tag in re.findall(r'<link[^>]+href="https://[^"]+"[^>]*>', html):
+            if 'rel="canonical"' in tag:
+                continue  # canonical is metadata, not a fetched subresource
+            m2 = re.search(r'href="(https://[^"]+)"', tag)
+            if m2:
+                ext.add(urllib.parse.urlparse(m2.group(1)).netloc)
         for host in sorted(ext):
             if host not in csp:
                 err(f"CSP does not allow external origin {host}")
