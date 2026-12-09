@@ -92,9 +92,12 @@ class Page(HTMLParser):
         self.lang = None
         self.h1_count = 0
         self.labels = set()
+        self.yt_depth = 0
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "a" and "yt" in a.get("class", "").split():
+            self.yt_depth += 1
         if tag == "html":
             self.lang = a.get("lang")
         if tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
@@ -104,7 +107,7 @@ class Page(HTMLParser):
         if "id" in a:
             self.ids.setdefault(a["id"], []).append(self.getpos())
         if tag == "img":
-            self.imgs.append((a, self.getpos()))
+            self.imgs.append((dict(a, _in_yt=self.yt_depth > 0), self.getpos()))
         if tag == "iframe":
             self.iframes.append((a, self.getpos()))
         if tag in ("a", "link", "source"):
@@ -126,6 +129,8 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "title":
             self.in_title = False
+        if tag == "a" and self.yt_depth:
+            self.yt_depth -= 1
         if tag == "script" and self.in_ld:
             self.in_ld = False
             self.scripts_ld.append(self.ld_buf)
@@ -188,7 +193,7 @@ def main():
         src = a.get("src", "")
         if not src:
             continue  # template image (e.g. lightbox), populated on open
-        if not a.get("alt"):
+        if not a.get("alt") and not (a.get("alt") == "" and a.pop("_in_yt", False)):
             err(f"{pos} <img src={src!r}> missing alt")
         lp = local_path(src)
         if lp and lp.startswith(ROOT) and os.path.exists(lp):
@@ -216,8 +221,16 @@ def main():
                     'id="to-top"', 'for="cf-name"', 'for="cf-email"', 'for="cf-message"']:
         if needle not in html:
             err(f"missing expected {needle}")
-    if "video-facade" in html or "data-video" in html:
-        err("YouTube facade is forbidden in this repo (no video-facade / data-video)")
+    if '<iframe src="https://www.youtube-nocookie' in html:
+        err("YouTube players must load on click only: no direct youtube iframe embeds")
+    for m in re.finditer(r'<a class="yt" data-yt="([A-Za-z0-9_-]+)"[^>]*>', html):
+        tag = m.group(0)
+        if 'aria-label="Play video:' not in tag:
+            err("facade link missing aria-label 'Play video: …'")
+        if 'watch?v=' + m.group(1) not in tag:
+            err(f"facade link for {m.group(1)} should fall back to its watch URL")
+    if html.count('class="yt"') != 4:
+        err(f"expected 4 click-to-play facades, found {html.count('class=\"yt\"')}")
     if '<link rel="canonical" href="https://avneeshjadhav.com/"' not in html:
         err("missing canonical https://avneeshjadhav.com/")
     if '<meta property="og:url" content="https://avneeshjadhav.com/"' not in html:
@@ -227,7 +240,8 @@ def main():
     if '"url":"https://avneeshjadhav.com/"' not in html:
         err("JSON-LD should carry the absolute site URL")
     for f in ["social-preview.png", "avatar.webp", "avatar-320.webp", "avatar.jpg",
-              "photo-conference.webp", "icon-192.png", "icon-512.png",
+              "photo-conference.webp", "thumb-LhgXK4dvE3w.webp", "thumb-e3es5UZgxq0.webp",
+              "thumb-9IFsgYa_b7c.webp", "thumb-9f2AL8xu1NU.webp", "icon-192.png", "icon-512.png",
               "apple-touch-icon.png", "favicon.ico", "site.webmanifest",
               "llms.txt", "ai.txt", "robots.txt", "sitemap.xml"]:
         if not os.path.exists(os.path.join(ROOT, f)):
