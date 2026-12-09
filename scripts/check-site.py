@@ -6,7 +6,7 @@ heading order + single h1, lang/charset/viewport/title/meta-description,
 img alt + width/height matching real intrinsic size (PNG/JPEG/WebP),
 iframe titles, JSON-LD parses, theme toggle + filter toolbar + contact
 form + FAQ present, no YouTube facade (forbidden in this repo),
-SEO stays domain-agnostic (no absolute canonical/og:url), manifest
+SEO uses the live domain (absolute canonical/og:url + JSON-LD site URL), manifest
 icons exist, sitemap XML parses.
 """
 import json
@@ -92,9 +92,12 @@ class Page(HTMLParser):
         self.lang = None
         self.h1_count = 0
         self.labels = set()
+        self.yt_depth = 0
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "a" and "yt" in a.get("class", "").split():
+            self.yt_depth += 1
         if tag == "html":
             self.lang = a.get("lang")
         if tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
@@ -104,7 +107,7 @@ class Page(HTMLParser):
         if "id" in a:
             self.ids.setdefault(a["id"], []).append(self.getpos())
         if tag == "img":
-            self.imgs.append((a, self.getpos()))
+            self.imgs.append((dict(a, _in_yt=self.yt_depth > 0), self.getpos()))
         if tag == "iframe":
             self.iframes.append((a, self.getpos()))
         if tag in ("a", "link", "source"):
@@ -126,6 +129,8 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "title":
             self.in_title = False
+        if tag == "a" and self.yt_depth:
+            self.yt_depth -= 1
         if tag == "script" and self.in_ld:
             self.in_ld = False
             self.scripts_ld.append(self.ld_buf)
@@ -188,7 +193,7 @@ def main():
         src = a.get("src", "")
         if not src:
             continue  # template image (e.g. lightbox), populated on open
-        if not a.get("alt"):
+        if not a.get("alt") and not (a.get("alt") == "" and a.pop("_in_yt", False)):
             err(f"{pos} <img src={src!r}> missing alt")
         lp = local_path(src)
         if lp and lp.startswith(ROOT) and os.path.exists(lp):
@@ -216,12 +221,27 @@ def main():
                     'id="to-top"', 'for="cf-name"', 'for="cf-email"', 'for="cf-message"']:
         if needle not in html:
             err(f"missing expected {needle}")
-    if "video-facade" in html or "data-video" in html:
-        err("YouTube facade is forbidden in this repo (no video-facade / data-video)")
-    if 'rel="canonical"' in html or 'property="og:url"' in html:
-        err("SEO must stay domain-agnostic: no absolute canonical/og:url yet")
+    if '<iframe src="https://www.youtube-nocookie' in html:
+        err("YouTube players must load on click only: no direct youtube iframe embeds")
+    for m in re.finditer(r'<a class="yt" data-yt="([A-Za-z0-9_-]+)"[^>]*>', html):
+        tag = m.group(0)
+        if 'aria-label="Play video:' not in tag:
+            err("facade link missing aria-label 'Play video: …'")
+        if 'watch?v=' + m.group(1) not in tag:
+            err(f"facade link for {m.group(1)} should fall back to its watch URL")
+    if html.count('class="yt"') != 4:
+        err(f"expected 4 click-to-play facades, found {html.count('class=\"yt\"')}")
+    if '<link rel="canonical" href="https://avneeshjadhav.com/"' not in html:
+        err("missing canonical https://avneeshjadhav.com/")
+    if '<meta property="og:url" content="https://avneeshjadhav.com/"' not in html:
+        err("missing absolute og:url https://avneeshjadhav.com/")
+    if '<meta property="og:image" content="https://avneeshjadhav.com/social-preview.png"' not in html:
+        err("og:image should be absolute https://avneeshjadhav.com/social-preview.png")
+    if '"url":"https://avneeshjadhav.com/"' not in html:
+        err("JSON-LD should carry the absolute site URL")
     for f in ["social-preview.png", "avatar.webp", "avatar-320.webp", "avatar.jpg",
-              "photo-conference.webp", "icon-192.png", "icon-512.png",
+              "photo-conference.webp", "thumb-LhgXK4dvE3w.webp", "thumb-e3es5UZgxq0.webp",
+              "thumb-9IFsgYa_b7c.webp", "thumb-9f2AL8xu1NU.webp", "icon-192.png", "icon-512.png",
               "apple-touch-icon.png", "favicon.ico", "site.webmanifest",
               "llms.txt", "ai.txt", "robots.txt", "sitemap.xml"]:
         if not os.path.exists(os.path.join(ROOT, f)):
@@ -243,11 +263,22 @@ def main():
         ET.parse(os.path.join(ROOT, "sitemap.xml"))
     except Exception as e:
         err(f"sitemap.xml does not parse: {e}")
-    if "GPTBot" not in open(os.path.join(ROOT, "robots.txt"), encoding="utf-8").read():
+    if "<loc>https://avneeshjadhav.com/</loc>" not in open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read():
+        err("sitemap.xml <loc> should be https://avneeshjadhav.com/")
+    robots = open(os.path.join(ROOT, "robots.txt"), encoding="utf-8").read()
+    if "GPTBot" not in robots:
         err("robots.txt should allow AI bots (GPTBot)")
+    if "Sitemap: https://avneeshjadhav.com/sitemap.xml" not in robots:
+        err("robots.txt should declare Sitemap: https://avneeshjadhav.com/sitemap.xml")
     for host in ("fonts.googleapis.com", "fonts.gstatic.com"):
         if host in html:
             err(f"fonts are self-hosted: unexpected reference to {host}")
+    p404 = os.path.join(ROOT, "404.html")
+    if os.path.exists(p404):
+        html404 = open(p404, encoding="utf-8").read()
+        for host in ("fonts.googleapis.com", "fonts.gstatic.com"):
+            if host in html404:
+                err(f"fonts are self-hosted: unexpected reference to {host} in 404.html")
     for f in ["fonts/archivo-black-400.woff2", "fonts/space-grotesk-400.woff2",
               "fonts/space-grotesk-500.woff2", "fonts/space-grotesk-600.woff2",
               "fonts/space-grotesk-700.woff2", "fonts/space-mono-400.woff2",
@@ -264,9 +295,14 @@ def main():
         if "font-src 'self'" not in csp:
             err("CSP font-src should be 'self' (fonts are local)")
         ext = set()
-        for pat in (r'<iframe[^>]+src="(https://[^"]+)"', r'<link[^>]+href="(https://[^"]+)"'):
-            for u in re.findall(pat, html):
-                ext.add(urllib.parse.urlparse(u).netloc)
+        for u in re.findall(r'<iframe[^>]+src="(https://[^"]+)"', html):
+            ext.add(urllib.parse.urlparse(u).netloc)
+        for tag in re.findall(r'<link[^>]+href="https://[^"]+"[^>]*>', html):
+            if 'rel="canonical"' in tag:
+                continue  # canonical is metadata, not a fetched subresource
+            m2 = re.search(r'href="(https://[^"]+)"', tag)
+            if m2:
+                ext.add(urllib.parse.urlparse(m2.group(1)).netloc)
         for host in sorted(ext):
             if host not in csp:
                 err(f"CSP does not allow external origin {host}")
