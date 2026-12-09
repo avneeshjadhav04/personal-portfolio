@@ -248,6 +248,12 @@ def main():
     for host in ("fonts.googleapis.com", "fonts.gstatic.com"):
         if host in html:
             err(f"fonts are self-hosted: unexpected reference to {host}")
+    p404 = os.path.join(ROOT, "404.html")
+    if os.path.exists(p404):
+        html404 = open(p404, encoding="utf-8").read()
+        for host in ("fonts.googleapis.com", "fonts.gstatic.com"):
+            if host in html404:
+                err(f"fonts are self-hosted: unexpected reference to {host} in 404.html")
     for f in ["fonts/archivo-black-400.woff2", "fonts/space-grotesk-400.woff2",
               "fonts/space-grotesk-500.woff2", "fonts/space-grotesk-600.woff2",
               "fonts/space-grotesk-700.woff2", "fonts/space-mono-400.woff2",
