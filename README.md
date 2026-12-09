@@ -9,7 +9,7 @@ No frameworks. No build step. No dependencies. One `index.html` containing all m
 ## Stack
 
 - **HTML5** — semantic, all 8 sections pre-rendered inline (content is fully visible with JS disabled; JavaScript is progressive enhancement only)
-- **CSS3** — custom design tokens, brutalist card/shadow system, light + dark themes (`prefers-color-scheme` + manual `data-theme` override synced across tabs), `IntersectionObserver`-triggered header reveals, responsive grids, print stylesheet
+- **CSS3** — custom design tokens, brutalist card/shadow system, dark default + light theme (manual `data-theme` toggle, persisted and synced across tabs), `IntersectionObserver`-triggered header reveals, responsive grids, print stylesheet
 - **Vanilla JavaScript** — scroll progress + back-to-top, active-section nav, keyboard-friendly mobile menu (Esc/outside/focus handling), smooth scroll with reduced-motion respect, project filter/search/sort with shareable URL state, deep-linkable cards, copy-email/link buttons, mailto contact form with draft + fallback, lazy CV preview dialog, achievement lightbox (never required for content)
 - **Self-hosted fonts (OFL 1.1)** — Archivo Black, Space Grotesk (400–700) and Space Mono (400/700) as local woff2 with `font-display:swap`; license texts in `fonts/OFL.txt`. Zero third-party requests on load (only the opt-in YouTube embeds)
 - **SEO** — single `h1`, crawlable anchor nav, `author`/`robots`/`theme-color`/`referrer` meta, Content-Security-Policy, JSON-LD graph (`Person` + `WebSite` with `SearchAction` + `ProfilePage` + 10-project `ItemList` + `FAQPage` mirroring the visible FAQ), `sitemap.xml`, `robots.txt` (AI crawlers explicitly allowed), `rel="me"` profile links, `<noscript>` video fallbacks, `<time datetime>` dates

@@ -5,8 +5,8 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#FFF9EF",
-  "theme_color": "#FFF9EF",
+  "background_color": "#0E0E0E",
+  "theme_color": "#0E0E0E",
   "dir": "ltr",
   "categories": ["portfolio", "productivity"],
   "icons": [
