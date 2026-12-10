@@ -78,9 +78,6 @@ a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 .font-mono{font-family:var(--font-mono)}
 ::selection{background:var(--yellow);color:#000}
-::-webkit-scrollbar{width:12px}
-::-webkit-scrollbar-track{background:var(--paper);border-left:2px solid #000}
-::-webkit-scrollbar-thumb{background:#000;border:2px solid var(--paper)}
 :focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
 .pcard:focus-within,.fcard:focus-within{outline:3px solid var(--focus-ring);outline-offset:3px}
 
@@ -448,8 +445,6 @@ section[id]{scroll-margin-top:90px}
   }
   :root:not([data-theme="light"]) body{background-image:radial-gradient(rgba(255,255,255,.28) 1px,transparent 1.2px)}
   :root:not([data-theme="light"]) body::before{background:var(--paper)}
-  :root:not([data-theme="light"]) ::-webkit-scrollbar-track{background:var(--paper);border-left:2px solid var(--ink)}
-  :root:not([data-theme="light"]) ::-webkit-scrollbar-thumb{background:var(--ink);border:2px solid var(--paper)}
   :root:not([data-theme="light"]) .nav-links a,:root:not([data-theme="light"]) .social-links a,:root:not([data-theme="light"]) #hero .sub,:root:not([data-theme="light"]) .hero-photo .frame,:root:not([data-theme="light"]) .about-card,:root:not([data-theme="light"]) .skill,:root:not([data-theme="light"]) .pcard,:root:not([data-theme="light"]) .cert,:root:not([data-theme="light"]) .ach,:root:not([data-theme="light"]) .fcard,:root:not([data-theme="light"]) .timeline,:root:not([data-theme="light"]) .crow,:root:not([data-theme="light"]) #mobile-menu a,:root:not([data-theme="light"]) .btn,:root:not([data-theme="light"]) .btn-ghost{background:var(--card);color:var(--ink)}
   :root:not([data-theme="light"]) .pcard:hover,:root:not([data-theme="light"]) .skill:hover{background:var(--card)}
   :root:not([data-theme="light"]) .fcard .visual{background:repeating-linear-gradient(-45deg,#1a1a1a,#1a1a1a 12px,#2a2415 12px,#2a2415 24px)}
@@ -501,8 +496,6 @@ section[id]{scroll-margin-top:90px}
 }
 :root[data-theme="dark"] body{background-image:radial-gradient(rgba(255,255,255,.28) 1px,transparent 1.2px)}
 :root[data-theme="dark"] body::before{background:var(--paper)}
-:root[data-theme="dark"] ::-webkit-scrollbar-track{background:var(--paper);border-left:2px solid var(--ink)}
-:root[data-theme="dark"] ::-webkit-scrollbar-thumb{background:var(--ink);border:2px solid var(--paper)}
 :root[data-theme="dark"] .nav-links a,:root[data-theme="dark"] .social-links a,:root[data-theme="dark"] #hero .sub,:root[data-theme="dark"] .hero-photo .frame,:root[data-theme="dark"] .about-card,:root[data-theme="dark"] .skill,:root[data-theme="dark"] .pcard,:root[data-theme="dark"] .cert,:root[data-theme="dark"] .ach,:root[data-theme="dark"] .fcard,:root[data-theme="dark"] .timeline,:root[data-theme="dark"] .crow,:root[data-theme="dark"] #mobile-menu a,:root[data-theme="dark"] .btn,:root[data-theme="dark"] .btn-ghost{background:var(--card);color:var(--ink)}
 :root[data-theme="dark"] .pcard:hover,:root[data-theme="dark"] .skill:hover{background:var(--card)}
 :root[data-theme="dark"] .fcard .visual{background:repeating-linear-gradient(-45deg,#1a1a1a,#1a1a1a 12px,#2a2415 12px,#2a2415 24px)}
