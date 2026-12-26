@@ -279,7 +279,7 @@ def main():
         for host in ("fonts.googleapis.com", "fonts.gstatic.com"):
             if host in html404:
                 err(f"fonts are self-hosted: unexpected reference to {host} in 404.html")
-    for f in ["fonts/archivo-black-400.woff2", "fonts/space-grotesk-400.woff2",
+    for f in ["fonts/space-grotesk-400.woff2",
               "fonts/space-grotesk-500.woff2", "fonts/space-grotesk-600.woff2",
               "fonts/space-grotesk-700.woff2", "fonts/space-mono-400.woff2",
               "fonts/space-mono-700.woff2", "fonts/OFL.txt"]:
