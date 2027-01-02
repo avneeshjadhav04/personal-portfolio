@@ -8,7 +8,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
 <link rel="preload" as="font" type="font/woff2" href="/fonts/space-grotesk-400.woff2" crossorigin />
-<link rel="preload" as="image" href="/avatar.webp" imagesrcset="/avatar-320.webp 256w, /avatar.webp 512w" imagesizes="(min-width:1024px) 296px, 256px" type="image/webp" fetchpriority="high" />
+<link rel="preload" as="font" type="font/woff2" href="/fonts/space-grotesk-700.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="/fonts/space-mono-400.woff2" crossorigin />
+<link rel="preload" as="image" href="/avatar.webp" imagesrcset="/avatar-320.webp 256w, /avatar.webp 512w" imagesizes="(min-width:1024px) 308px, 208px" type="image/webp" fetchpriority="high" />
 <link rel="alternate" type="text/plain" title="AI-readable summary of this portfolio" href="/llms.txt" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
 <meta name="author" content="Avneesh Jadhav" />
@@ -45,12 +47,12 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Who is Avneesh Jadhav?","acceptedAnswer":{"@type":"Answer","text":"Avneesh Jadhav is an AI/ML Engineer in Pune, Maharashtra, India, building LLM apps, AI agents, automation systems and full-stack products."}},{"@type":"Question","name":"What does Avneesh Jadhav build?","acceptedAnswer":{"@type":"Answer","text":"LLM applications, agentic AI assistants (Project Vulcan, Agentic AI Assistant), automation systems with n8n, and full-stack products with Python, TypeScript, Next.js and PyTorch."}},{"@type":"Question","name":"Where does Avneesh Jadhav work?","acceptedAnswer":{"@type":"Answer","text":"AI Engineer and Full-Stack Developer at Kudzu Infotech (2026 to present)."}},{"@type":"Question","name":"What is Avneesh Jadhav's tech stack?","acceptedAnswer":{"@type":"Answer","text":"Python, TypeScript, JavaScript, Next.js, React, PyTorch, Docker, n8n, Linux and Git, with a focus on LLMs, NLP and generative AI."}},{"@type":"Question","name":"How can I contact Avneesh Jadhav?","acceptedAnswer":{"@type":"Answer","text":"By email at avneeshjadhav1@gmail.com, on LinkedIn at linkedin.com/in/avneeshjadhav, or on GitHub at github.com/avneeshjadhav04."}}]}
 </script>
 <style>
-@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/space-grotesk-400.woff2) format('woff2')}
-@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/space-grotesk-500.woff2) format('woff2')}
-@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/space-grotesk-600.woff2) format('woff2')}
-@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/space-grotesk-700.woff2) format('woff2')}
-@font-face{font-family:'Space Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/space-mono-400.woff2) format('woff2')}
-@font-face{font-family:'Space Mono';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/space-mono-700.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:400;font-display:block;src:url(/fonts/space-grotesk-400.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500;font-display:block;src:url(/fonts/space-grotesk-500.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:600;font-display:block;src:url(/fonts/space-grotesk-600.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:700;font-display:block;src:url(/fonts/space-grotesk-700.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-style:normal;font-weight:400;font-display:block;src:url(/fonts/space-mono-400.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-style:normal;font-weight:700;font-display:block;src:url(/fonts/space-mono-700.woff2) format('woff2')}
 
 :root{
   color-scheme:dark;
@@ -279,9 +281,9 @@ section p span.font-mono[style]{background:transparent!important;color:var(--ink
 #hero .inner{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;width:100%;padding:0 var(--gutter)}
 .hero-grid{display:grid;gap:2.5rem;align-items:center}
 .hero-text{text-align:center}
-.hero-photo{position:relative;width:min(100%,236px);margin:0 auto}
+.hero-photo{position:relative;width:min(100%,208px);margin:0 auto}
 .hero-photo .frame{width:100%;background:transparent;border:0;box-shadow:none;padding:0;margin:0;transform:none;animation:fadeUp .5s .5s both}
-.hero-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top center;border:0;border-radius:0;filter:none}
+.hero-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top center;border:1px solid var(--ink);border-radius:0;filter:none}
 #hero h1{font-family:var(--font-sans);font-weight:700;font-size:clamp(3.15rem,9vw,6.8rem);letter-spacing:-.055em;line-height:.96;margin:0;text-transform:none;color:var(--ink)}
 #hero h1 .h-line{font-size:inherit}
 .h-line{display:block;overflow:visible;padding-bottom:.08em}
@@ -306,7 +308,7 @@ section p span.font-mono[style]{background:transparent!important;color:var(--ink
 #scroll-hint:hover{background:transparent;color:var(--ink);transform:translateX(-50%);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.35em}
 @media(min-width:1024px){
   .hero-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:4rem;align-items:center}
-  .hero-photo{order:2;width:100%;max-width:350px;margin:0 0 0 auto}
+  .hero-photo{order:2;width:100%;max-width:308px;margin:0 0 0 auto}
   .hero-text{text-align:left}
   #hero .rule{margin:1.85rem 0}
   #hero .sub{font-size:1.25rem;margin:0 0 2.35rem;text-align:left}
@@ -370,23 +372,6 @@ section p span.font-mono[style]{background:transparent!important;color:var(--ink
 }
 
 /* ---------- archive / all projects ---------- */
-.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .75rem;align-items:center}
-.filter-btn{
-  font-family:var(--font-sans);font-size:.84rem;font-weight:500;text-transform:none;letter-spacing:0;
-  padding:.48rem .85rem;background:transparent;border:1px solid var(--hairline);box-shadow:none;border-radius:0;
-  cursor:pointer;color:var(--ink);transition:background-color .15s ease,color .15s ease,border-color .15s ease;
-}
-.filter-btn:hover{background:var(--surface);color:var(--ink);border-color:var(--ink)}
-.filter-btn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.filter-btn[aria-pressed="true"]:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.filter-btn .count{display:inline-block;margin-left:.4rem;background:transparent;color:inherit;padding:0;border:0;font-family:var(--font-mono);font-size:.72rem;font-weight:400;opacity:.8}
-.filter-status{font-family:var(--font-mono);font-size:.74rem;font-weight:400;color:var(--muted);margin-bottom:1.75rem;min-height:1.2em}
-.filter-search{min-width:0;width:15rem;max-width:100%;padding:.52rem .8rem;font-family:var(--font-mono);font-size:.78rem;font-weight:400;background:var(--paper);color:var(--ink);border:1px solid var(--hairline);border-radius:0;box-shadow:none;margin-left:auto}
-.filter-sort{min-width:0;width:11.5rem;max-width:100%;padding:.52rem .8rem;font-family:var(--font-mono);font-size:.78rem;font-weight:400;background:var(--paper);color:var(--ink);border:1px solid var(--hairline);border-radius:0;box-shadow:none;cursor:pointer}
-.filter-search:focus,.filter-sort:focus{border-color:var(--ink);outline:2px solid var(--focus-ring);outline-offset:1px}
-.filter-search::placeholder{color:var(--muted);opacity:.85}
-.filter-empty{font-family:var(--font-mono);font-size:.85rem;font-weight:400;padding:1.25rem 1.3rem;background:var(--surface);border:1px solid var(--hairline);border-left:3px solid var(--accent);border-radius:0;margin-bottom:1.5rem;color:var(--ink);box-shadow:none}
-.filter-empty p{margin-bottom:.85rem}
 .filter-copy-status{font-family:var(--font-mono);font-size:.73rem;font-weight:400;color:var(--muted)}
 .pcard-link{
   display:inline-block;margin-top:.95rem;font-family:var(--font-mono);font-size:.76rem;font-weight:400;
@@ -396,13 +381,6 @@ section p span.font-mono[style]{background:transparent!important;color:var(--ink
 }
 .pcard-link:hover{background:transparent;color:var(--ink);border-bottom-color:var(--ink)}
 button.pcard-link{margin-top:0}
-@media(min-width:768px){
-  .filters{position:sticky;top:72px;z-index:20;background:var(--paper);padding:.85rem 0;border-bottom:1px solid var(--hairline)}
-}
-@media(max-width:767px){
-  .filter-search,.filter-sort{margin-left:0;width:100%}
-}
-
 #projects-grid,#certs-grid{row-gap:2.75rem;column-gap:2rem}
 #skills-grid{row-gap:2rem}
 .section p[style*="color:var(--muted)"]{font-size:1.05rem;line-height:1.65}
@@ -639,7 +617,7 @@ footer .copy{font-size:.78rem;font-weight:400;font-family:var(--font-sans);line-
     --paper:#FFFFFF;--card:#FFFFFF;--surface:#FFFFFF;--ink:#000000;--muted:#333333;--hairline:#CCCCCC;color-scheme:light;
   }
   body{background:#FFFFFF!important;color:#000000!important}
-  #preloader,#progress,#navbar,#scroll-hint,#theme-toggle,#to-top,[data-cv-open],.copy-btn,.copy-feedback,.char-counter,#contact-form .form-status,#contact-form,.filters,.filter-status,.filter-empty{display:none!important}
+  #preloader,#progress,#navbar,#scroll-hint,#theme-toggle,#to-top,[data-cv-open],.copy-btn,.copy-feedback,.char-counter,#contact-form .form-status,#contact-form{display:none!important}
   .faq,.fcard,.timeline,.ach,.cert,.skill,.pcard{break-inside:avoid}
   .reveal{opacity:1!important;transform:none!important;transition:none!important}
   #hero h1 span,#hero .sub,#hero .ctas a,#hero .hero-photo .frame,#hero .rule{opacity:1!important;transform:none!important;animation:none!important}
@@ -719,7 +697,7 @@ footer .copy{font-size:.78rem;font-weight:400;font-family:var(--font-sans);line-
   <div class="inner">
     <div class="hero-grid">
       <div class="hero-photo">
-        <div class="frame"><picture><source srcset="/avatar-320.webp 256w, /avatar.webp 512w" sizes="(min-width:1024px) 296px, 256px" type="image/webp"><img src="/avatar.jpg" alt="Portrait of Avneesh Jadhav, AI/ML Engineer" width="512" height="640" fetchpriority="high" loading="eager" decoding="async"></picture></div>
+        <div class="frame"><picture><source srcset="/avatar-320.webp 256w, /avatar.webp 512w" sizes="(min-width:1024px) 308px, 208px" type="image/webp"><img src="/avatar.jpg" alt="Portrait of Avneesh Jadhav, AI/ML Engineer" width="512" height="640" fetchpriority="high" loading="eager" decoding="async"></picture></div>
       </div>
       <div class="hero-text">
         <h1><span class="h-line"><span>Avneesh</span></span> <span class="h-line"><span class="h-grad"><span class="hl">Jadhav.</span></span></span></h1>
@@ -774,24 +752,6 @@ footer .copy{font-size:.78rem;font-weight:400;font-family:var(--font-sans);line-
     <div style="margin-bottom:2.5rem">
       <h2 class="sec-title">All <span class="hl" style="--hl-bg:var(--blue)">Projects</span></h2>
       <p style="color:var(--muted);max-width:42rem">A showcase of hands-on work across <span class="font-mono" style="background:#000;color:#fff;padding:.1rem .4rem">AI automation</span>, machine learning, and intelligent systems.</p>
-    </div>
-    <search class="filters" aria-label="Filter projects">
-      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
-      <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI / ML</button>
-      <button type="button" class="filter-btn" data-filter="automation" aria-pressed="false">Automation</button>
-      <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
-      <button type="button" class="filter-btn" data-filter="data" aria-pressed="false">Data</button>
-      <input id="project-search" class="filter-search" type="search" placeholder="Search projects…" aria-label="Search projects" autocomplete="off" enterkeyhint="search" />
-      <select id="project-sort" class="filter-sort" aria-label="Sort projects">
-        <option value="featured">Featured order</option>
-        <option value="newest">Newest first</option>
-        <option value="oldest">Oldest first</option>
-      </select>
-    </search>
-    <p class="filter-status" id="filter-status" role="status" aria-live="polite"></p>
-    <div class="filter-empty" id="projects-empty" hidden>
-      <p>No projects match that search. Try a different keyword or filter.</p>
-      <button type="button" class="btn-outline" id="filter-reset">Reset filters</button>
     </div>
     <div class="grid grid-2 grid-3" id="projects-grid"><div class="tilt"><div class="tilt-inner card card-round pcard"><div class="top"><div class="iconbox" style="--icon-bg:var(--yellow)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="0"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></div><time class="year" datetime="2026">2026</time></div><h3>Autonomous Lead Generation System</h3><p>A fully automated client outreach and lead generation system that identifies prospects, personalizes outreach, and manages follow-ups using AI agents.</p><div class="ptags"><span class="tag">Automation</span><span class="tag">Python</span><span class="tag">APIs</span><span class="tag">n8n</span></div></div></div><div class="tilt"><div class="tilt-inner card card-round pcard"><div class="top"><div class="iconbox" style="--icon-bg:var(--yellow)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></svg></div><time class="year" datetime="2025-02">Feb 2025</time></div><h3>Voice AI Call Handler</h3><p>A fully automated inbound call handling system using voice AI, capable of understanding caller intent, answering queries, and routing calls intelligently.</p><div class="ptags"><span class="tag">Voice AI</span><span class="tag">VAPI</span><span class="tag">APIs</span><span class="tag">n8n</span><span class="tag">Prompt Engineering</span></div></div></div><div class="tilt"><div class="tilt-inner card card-round pcard"><div class="top"><div class="iconbox" style="--icon-bg:var(--yellow)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg></div><time class="year" datetime="2025-06">Jun 2025</time></div><h3>AI Lead Qualification Agent</h3><p>An intelligent appointment setter and lead qualification agent that engages prospects, scores leads, and books meetings autonomously.</p><div class="ptags"><span class="tag">AI Agents</span><span class="tag">Automation</span><span class="tag">APIs</span><span class="tag">n8n</span></div></div></div><div class="tilt"><div class="tilt-inner card card-round pcard"><div class="top"><div class="iconbox" style="--icon-bg:var(--yellow)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div><time class="year" datetime="2025-07">Jul 2025</time></div><h3>LinkedIn Content Automation</h3><p>An automated system that generates, schedules, and posts engaging LinkedIn content using AI-driven copywriting and trend analysis.</p><div class="ptags"><span class="tag">Automation</span><span class="tag">Content AI</span><span class="tag">APIs</span><span class="tag">n8n</span></div></div></div><div class="tilt"><div class="tilt-inner card card-round pcard"><div class="top"><div class="iconbox" style="--icon-bg:var(--yellow)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><time class="year" datetime="2024-02">Feb 2024</time></div><h3>Housing Price Predictor</h3><p>A Linear Regression-based model that predicts housing prices from structured data features, demonstrating core ML fundamentals with clean data pipelines.</p><div class="ptags"><span class="tag">Linear Regression</span><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">Pandas</span></div></div></div><div class="tilt"><div class="tilt-inner card card-round pcard"><div class="top"><div class="iconbox" style="--icon-bg:var(--yellow)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="0"/><line x1="2" x2="22" y1="10" y2="10"/></svg></div><time class="year" datetime="2024-01">Jan 2024</time></div><h3>Credit Card Fraud Detection</h3><p>A Binary Classification model that detects fraudulent credit card transactions with high precision, using feature engineering and ensemble techniques.</p><div class="ptags"><span class="tag">Binary Classification</span><span class="tag">Python</span><span class="tag">ML</span><span class="tag">Pandas</span></div></div></div><div class="tilt"><div class="tilt-inner card card-round pcard"><div class="top"><div class="iconbox" style="--icon-bg:var(--yellow)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="0"/><rect x="8" y="8" width="8" height="8" rx="0"/></svg></div><time class="year" datetime="2026">2026</time></div><h3>Project Vulcan: AI Assistant</h3><p>An open-source platform that helps you operate AI with terminal-level access for your daily workflows, making them simpler, more secure, and self-hosted.</p><div class="ptags"><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">SQLite</span><span class="tag">AI</span></div></div></div><div class="tilt"><div class="tilt-inner card card-round pcard"><div class="top"><div class="iconbox" style="--icon-bg:var(--yellow)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg></div><time class="year" datetime="2026">2026</time></div><h3>Kovero AI: AI Powered Healthcare Claims Assistance Platform</h3><p>A full-fledged user-centric insurance claims assistance platform that simplifies finding the right health policies and helps users prepare for claims. Integrates AI using OCR and transformer-based LLMs for document verification and query resolution.</p><div class="ptags"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">SQLite</span><span class="tag">Docker</span><span class="tag">AI</span></div></div></div><div class="tilt"><div class="tilt-inner card card-round pcard"><div class="top"><div class="iconbox" style="--icon-bg:var(--yellow)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="0"/><rect x="8" y="8" width="8" height="8" rx="0"/></svg></div><time class="year" datetime="2026">2026</time></div><h3>LLM From Scratch</h3><p>124M parameter language model trained from scratch on 2B tokens. Built every layer in PyTorch, no Trainer.train(). Validation perplexity 14.8, trained in 5 hours. Live API, weights, and code available.</p><div class="ptags"><span class="tag">PyTorch</span><span class="tag">LLM</span><span class="tag">Transformers</span><span class="tag">AI</span><span class="tag">NLP</span></div></div></div></div>
   </div>
@@ -1058,7 +1018,7 @@ footer .copy{font-size:.78rem;font-weight:400;font-family:var(--font-sans);line-
   <div class="lb-bar"><span id="lightbox-caption"></span><span class="lb-actions"><button type="button" class="cv-close" data-lb-close aria-label="Close image">✕</button></span></div>
   <img alt="" decoding="async">
 </dialog>
-<noscript><style>#theme-toggle,#to-top,[data-cv-open],.copy-btn,.filters,.filter-status{display:none!important}</style></noscript>
+<noscript><style>#theme-toggle,#to-top,[data-cv-open],.copy-btn{display:none!important}</style></noscript>
 
 <script>
 (function(){
@@ -1346,7 +1306,7 @@ if(cvDialog&&cvOpener&&typeof cvDialog.showModal==='function'){
   });
 }
 
-/* archive: filter + search + sort (shareable URL, no facade) */
+/* archive project links + card deep links */
 var projectMeta={
   'Autonomous Lead Generation System':{cats:['automation']},
   'Voice AI Call Handler':{cats:['automation','ai']},
@@ -1359,11 +1319,6 @@ var projectMeta={
   'LLM From Scratch':{cats:['ai','data'],link:'https://avneeshjadhav04--llm-api.modal.run/'}
 };
 function cardTitle(card){var h=card.querySelector('h3,h4');return h?h.textContent.trim():''}
-function yearISO(card){
-  var t=card.querySelector('time[datetime]');
-  if(t&&t.getAttribute('datetime'))return t.getAttribute('datetime');
-  return '0000';
-}
 document.querySelectorAll('#projects-grid .pcard').forEach(function(card){
   var meta=projectMeta[cardTitle(card)];
   if(!meta)return;
@@ -1375,116 +1330,6 @@ document.querySelectorAll('#projects-grid .pcard').forEach(function(card){
     a.setAttribute('aria-label','View project → '+cardTitle(card));
     card.appendChild(a);
   }
-});
-var filterBtns=document.querySelectorAll('.filter-btn[data-filter]'),
-    filterStatus=document.getElementById('filter-status'),
-    projectSearch=document.getElementById('project-search'),
-    projectsEmpty=document.getElementById('projects-empty'),
-    filterReset=document.getElementById('filter-reset'),
-    projectSort=document.getElementById('project-sort');
-var currentFilter='all';
-var featuredOrder=Array.prototype.slice.call(document.querySelectorAll('#projects-grid .tilt'));
-(function readFilterState(){
-  var params;
-  try{params=new URLSearchParams(location.search)}catch(err){return}
-  var f=params.get('filter');
-  if(f&&Array.prototype.some.call(filterBtns,function(b){return b.getAttribute('data-filter')===f}))currentFilter=f;
-  if(params.get('q')&&projectSearch)projectSearch.value=params.get('q');
-  var s=params.get('sort');
-  if(s&&projectSort&&['newest','oldest'].indexOf(s)>-1)projectSort.value=s;
-})();
-function syncFilterState(){
-  if(!history.replaceState)return;
-  var params=new URLSearchParams(location.search);
-  var q=projectSearch?projectSearch.value.trim():'';
-  if(currentFilter==='all')params.delete('filter');else params.set('filter',currentFilter);
-  if(q)params.set('q',q);else params.delete('q');
-  var sort=projectSort?projectSort.value:'featured';
-  if(sort&&sort!=='featured')params.set('sort',sort);else params.delete('sort');
-  var s=params.toString();
-  history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);
-}
-function applySort(mode){
-  var grid=document.getElementById('projects-grid');
-  if(!grid)return;
-  var items=Array.prototype.slice.call(grid.children);
-  if(mode==='featured'){
-    featuredOrder.forEach(function(el){grid.appendChild(el)});
-    return;
-  }
-  items.sort(function(a,b){
-    var da=yearISO(a.querySelector('.pcard')||a),db=yearISO(b.querySelector('.pcard')||b);
-    if(da===db)return 0;
-    return mode==='newest'?(da<db?1:-1):(da<db?-1:1);
-  });
-  items.forEach(function(el){grid.appendChild(el)});
-}
-function applyFilter(){
-  var q=(projectSearch?projectSearch.value:'').trim().toLowerCase();
-  var shown=0,total=0;
-  document.querySelectorAll('#projects-grid .tilt').forEach(function(wrap){
-    var card=wrap.querySelector('.pcard');
-    if(!card)return;
-    total++;
-    var cats=(card.getAttribute('data-cats')||'').split(' ');
-    var inFilter=(currentFilter==='all'||cats.indexOf(currentFilter)>-1);
-    var text=(cardTitle(card)+' '+(card.querySelector('p')?card.querySelector('p').textContent:'')+' '+Array.prototype.map.call(card.querySelectorAll('.tag'),function(t){return t.textContent}).join(' ')).toLowerCase();
-    var inQuery=(!q||text.indexOf(q)>-1);
-    var vis=inFilter&&inQuery;
-    wrap.hidden=!vis;
-    if(vis)shown++;
-  });
-  if(projectsEmpty)projectsEmpty.hidden=shown!==0;
-  if(filterStatus){
-    var label=currentFilter==='all'?'all projects':currentFilter+' projects';
-    filterStatus.textContent=q?('Showing '+shown+' of '+total+' projects matching "'+q+'"'):('Showing '+shown+' of '+total+' '+label);
-  }
-  syncFilterState();
-}
-filterBtns.forEach(function(btn){
-  btn.addEventListener('click',function(){
-    currentFilter=btn.getAttribute('data-filter');
-    filterBtns.forEach(function(b){
-      var on=b===btn;
-      b.setAttribute('aria-pressed',on?'true':'false');
-    });
-    applyFilter();
-  });
-});
-/* accessible names with live counts (skip non-filter buttons like Copy link) */
-function refreshFilterCounts(){
-  var counts={all:0};
-  document.querySelectorAll('#projects-grid .pcard').forEach(function(card){
-    counts.all++;
-    (card.getAttribute('data-cats')||'').split(' ').forEach(function(c){
-      if(!c)return;counts[c]=(counts[c]||0)+1;
-    });
-  });
-  filterBtns.forEach(function(btn){
-    var f=btn.getAttribute('data-filter');
-    if(!f)return;
-    var n=counts[f]||0;
-    var base=btn.textContent.replace(/\s*\d+\s*$/,'').trim()||btn.textContent.trim();
-    if(btn.querySelector('.count'))btn.querySelector('.count').textContent=n;
-    else{var s=document.createElement('span');s.className='count';s.textContent=n;btn.appendChild(s);}
-    var label=(btn.textContent.replace(/\d+/g,'').trim()||f);
-    btn.setAttribute('aria-label',label+' '+n+' projects');
-  });
-}
-if(projectSearch){
-  projectSearch.addEventListener('input',applyFilter);
-  projectSearch.addEventListener('keydown',function(e){
-    if(e.key==='Escape'&&projectSearch.value){projectSearch.value='';applyFilter();projectSearch.focus();}
-  });
-}
-if(projectSort)projectSort.addEventListener('change',function(){applySort(projectSort.value);applyFilter()});
-if(filterReset)filterReset.addEventListener('click',function(){
-  currentFilter='all';
-  filterBtns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-filter')==='all'?'true':'false')});
-  if(projectSearch)projectSearch.value='';
-  if(projectSort)projectSort.value='featured';
-  applySort('featured');applyFilter();
-  if(projectSearch)projectSearch.focus();
 });
 /* deep links to cards */
 function projectSlug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)}
@@ -1518,26 +1363,9 @@ function openProjectHash(){
   if(hash.indexOf('#project-')!==0&&hash.indexOf('#archive-')!==0)return;
   var target=document.getElementById(hash.slice(1));
   if(!target)return;
-  var wrap=target.closest('.tilt')||target;
-  if(wrap.hidden){
-    if(projectSearch)projectSearch.value='';
-    if(projectSort)projectSort.value='featured';
-    applySort('featured');
-    currentFilter='all';
-    filterBtns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-filter')==='all'?'true':'false')});
-    applyFilter();
-  }
   setTimeout(function(){target.scrollIntoView({behavior:scrollBehavior(),block:'start'})},0);
 }
 window.addEventListener('hashchange',openProjectHash);
-/* init */
-filterBtns.forEach(function(b){
-  var on=b.getAttribute('data-filter')===currentFilter;
-  b.setAttribute('aria-pressed',on?'true':'false');
-});
-applySort(projectSort?projectSort.value:'featured');
-refreshFilterCounts();
-applyFilter();
 openProjectHash();
 
 /* list semantics for collections (announces sizes to screen readers) */

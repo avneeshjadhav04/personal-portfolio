@@ -4,7 +4,7 @@
 Checks: local links/assets exist, in-page anchors, duplicate ids,
 heading order + single h1, lang/charset/viewport/title/meta-description,
 img alt + width/height matching real intrinsic size (PNG/JPEG/WebP),
-iframe titles, JSON-LD parses, theme toggle + filter toolbar + contact
+iframe titles, JSON-LD parses, theme toggle + contact
 form + FAQ present, no YouTube facade (forbidden in this repo),
 SEO uses the live domain (absolute canonical/og:url + JSON-LD site URL), manifest
 icons exist, sitemap XML parses.
@@ -216,8 +216,7 @@ def main():
             json.loads(block)
         except Exception as e:
             err(f"JSON-LD block {i} does not parse: {e}")
-    for needle in ['id="theme-toggle"', 'id="project-search"', 'id="project-sort"',
-                    'id="contact-form"', 'id="faq"', 'id="cv-dialog"',
+    for needle in ['id="theme-toggle"', 'id="contact-form"', 'id="faq"', 'id="cv-dialog"',
                     'id="to-top"', 'for="cf-name"', 'for="cf-email"', 'for="cf-message"']:
         if needle not in html:
             err(f"missing expected {needle}")
